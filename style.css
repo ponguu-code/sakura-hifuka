@@ -1,0 +1,512 @@
+@charset "UTF-8";
+
+/* ====== ベース / カラー設定 ====== */
+:root{
+  --coral:#ef8a96;
+  --coral-d:#e16f7e;
+  --coral-l:#f7b6bf;
+  --pink-pale:#fdeef1;
+  --pink-bg:#fbe6ea;
+  --grey-bg:#f6f5f6;
+  --line:#f0dde1;
+  --text:#4d4a4b;
+  --text-soft:#8a8587;
+  --white:#ffffff;
+  --shadow:0 8px 30px rgba(220,150,165,.16);
+  --shadow-sm:0 4px 16px rgba(220,150,165,.12);
+  --radius:18px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif;
+  color:var(--text);
+  line-height:1.85;
+  font-size:16px;
+  background:var(--white);
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.02em;
+}
+
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul,ol{list-style:none;}
+
+/* ====== 共通：CTAボタン ====== */
+.btn-reserve{
+  display:inline-flex;align-items:center;gap:10px;justify-content:center;
+  background:linear-gradient(135deg,#f29aa5,#e9707f);
+  color:#fff;font-weight:700;
+  border-radius:999px;
+  box-shadow:0 6px 18px rgba(225,111,126,.35);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.btn-reserve:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(225,111,126,.45);filter:brightness(1.03);}
+.btn-ico{font-size:1.1em;}
+
+/* ====== 共通：セクション見出し ====== */
+.sec-title{
+  text-align:center;
+  font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;
+  font-size:clamp(1.5rem,4.4vw,2.1rem);
+  font-weight:700;
+  color:#5a5557;
+  letter-spacing:.06em;
+  margin-bottom:42px;
+  display:flex;align-items:center;justify-content:center;gap:18px;
+}
+.sec-title::before,.sec-title::after{
+  content:"";width:38px;height:0;
+  border-top:2px dotted var(--coral-l);
+}
+.sec-title em{color:var(--coral);font-style:normal;}
+.sec-title--left{justify-content:flex-start;font-size:clamp(1.3rem,3.6vw,1.6rem);margin-bottom:24px;}
+.sec-title--left::after{display:none;}
+.sec-title--left::before{display:none;}
+.sec-title--left{position:relative;padding-left:20px;}
+.sec-title--left::before{content:"";display:block;width:6px;height:1.4em;border:none;border-radius:4px;background:linear-gradient(var(--coral),var(--coral-l));position:absolute;left:0;top:.1em;}
+
+/* ====== ヘッダー ====== */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1240px;margin:0 auto;
+  display:flex;align-items:center;gap:20px;
+  padding:10px 24px;
+}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo-mark{display:flex;}
+.logo-text{display:flex;flex-direction:column;line-height:1.2;}
+.logo-jp{font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:1.2rem;color:#5a5557;letter-spacing:.04em;}
+.logo-en{font-size:.6rem;color:var(--coral);letter-spacing:.18em;}
+
+.global-nav{margin-left:auto;}
+.global-nav ul{display:flex;gap:22px;}
+.global-nav a{font-size:.86rem;font-weight:500;color:#615c5e;transition:color .2s;position:relative;padding-bottom:2px;}
+.global-nav a:hover{color:var(--coral);}
+.global-nav a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--coral);transition:width .25s;}
+.global-nav a:hover::after{width:100%;}
+
+.header-cta{display:flex;align-items:center;gap:16px;}
+.header-tel{display:flex;flex-direction:column;align-items:flex-end;line-height:1.3;}
+.tel-label{font-size:.6rem;color:var(--text-soft);}
+.tel-num{font-size:1.35rem;font-weight:900;color:var(--coral-d);letter-spacing:.02em;display:flex;align-items:center;gap:4px;}
+.tel-ico{font-size:.85em;}
+.tel-hours{font-size:.56rem;color:var(--text-soft);}
+.header-reserve{padding:8px 18px;text-align:center;}
+.btn-reserve-text{display:flex;flex-direction:column;line-height:1.15;text-align:left;}
+.btn-reserve-text strong{font-size:.95rem;}
+.btn-reserve-text small{font-size:.58rem;font-weight:400;}
+
+/* ====== ファーストビュー ====== */
+.hero{position:relative;overflow:hidden;}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  background:
+    linear-gradient(100deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.88) 28%,rgba(255,249,250,.5) 48%,rgba(253,238,241,.18) 66%,rgba(250,223,229,.12) 100%),
+    url("hero.jpg") right center / cover no-repeat,
+    #fdeef1;
+}
+.hero-bg::before{
+  content:"";position:absolute;width:560px;height:560px;border-radius:50%;
+  right:-90px;top:-150px;
+  background:radial-gradient(circle,#fbd2db 0%,rgba(251,210,219,0) 70%);
+}
+.hero-bg::after{
+  content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  right:200px;bottom:-130px;
+  background:radial-gradient(circle,#fce0e6 0%,rgba(252,224,230,0) 70%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  max-width:1240px;margin:0 auto;
+  padding:64px 24px 70px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:30px;
+  min-height:560px;
+}
+.hero-copy{max-width:560px;padding-top:14px;}
+.hero-lead{font-size:clamp(1.4rem,3.6vw,2rem);font-weight:700;color:#5a5557;font-family:"Zen Maru Gothic",sans-serif;}
+.hero-title{
+  font-family:"Zen Maru Gothic",sans-serif;
+  font-size:clamp(2.6rem,7vw,4.3rem);
+  font-weight:700;color:var(--coral);
+  line-height:1.2;margin:6px 0 22px;
+  text-shadow:0 2px 14px rgba(255,255,255,.7);
+}
+.hero-desc{font-size:.98rem;color:#5d5859;margin-bottom:34px;text-shadow:0 1px 8px rgba(255,255,255,.8);}
+
+.hero-features{display:flex;gap:14px;flex-wrap:wrap;}
+.hero-features li{
+  background:rgba(255,255,255,.82);
+  border:1px solid var(--line);
+  border-radius:50%;
+  width:140px;height:140px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  box-shadow:var(--shadow-sm);
+  padding:10px;
+}
+.hf-icon{margin-bottom:4px;}
+.hero-features strong{font-size:.82rem;color:#5a5557;}
+.hero-features small{font-size:.64rem;color:var(--text-soft);}
+
+/* CTAカード */
+.hero-card{
+  width:330px;flex-shrink:0;
+  background:rgba(255,255,255,.95);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px 24px 26px;
+  border:1px solid var(--line);
+}
+.hc-title{text-align:center;font-weight:700;color:var(--coral-d);font-size:.95rem;margin-bottom:14px;}
+.hc-title span{font-size:.7rem;color:var(--text-soft);font-weight:400;}
+.hc-reserve{width:100%;padding:16px;font-size:1.1rem;}
+.hc-arrow{margin-left:4px;font-size:1.2em;}
+.hc-tel-label{text-align:center;font-size:.7rem;color:var(--text-soft);margin:18px 0 2px;}
+.hc-tel{display:block;text-align:center;font-size:1.7rem;font-weight:900;color:var(--coral-d);letter-spacing:.02em;}
+.hc-hours{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px;font-size:.78rem;}
+.hc-hours div{display:flex;gap:10px;margin-bottom:4px;}
+.hc-hours dt{color:var(--coral);font-weight:700;flex-shrink:0;width:62px;}
+.hc-hours dd{color:#5d5859;}
+
+/* ====== お悩み訴求 ====== */
+.worry{background:var(--pink-bg);padding:64px 24px;}
+.worry-list{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:center;gap:26px;flex-wrap:wrap;
+}
+.worry-list li{width:180px;text-align:center;}
+.worry-img{
+  display:flex;align-items:center;justify-content:center;
+  width:150px;height:150px;margin:0 auto 14px;
+  border-radius:50%;overflow:hidden;border:5px solid #fff;
+  box-shadow:var(--shadow-sm);
+  background:linear-gradient(135deg,#fdeef1,#fbd9e0);
+}
+.worry-img svg{width:54px;height:54px;}
+.worry-img.w1{background:linear-gradient(135deg,#fdeef1,#fcdbe1);}
+.worry-img.w2{background:linear-gradient(135deg,#fde9ec,#fbd2d9);}
+.worry-img.w3{background:linear-gradient(135deg,#fdf0ec,#fbe0d4);}
+.worry-img.w4{background:linear-gradient(135deg,#fbeef2,#f4dde8);}
+.worry-img.w5{background:linear-gradient(135deg,#fdecee,#f8d6dd);}
+.worry-list p{font-size:.92rem;font-weight:500;color:#5a5557;display:flex;align-items:center;justify-content:center;gap:5px;}
+.check{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;border-radius:50%;background:var(--coral);color:#fff;font-size:.62rem;flex-shrink:0;
+}
+.worry-note{text-align:center;margin-top:40px;font-size:1rem;color:#5d5859;}
+.worry-note em{color:var(--coral-d);font-style:normal;font-weight:700;}
+
+/* ====== 選ばれる理由 ====== */
+.reason{padding:72px 24px;background:var(--white);}
+.reason-list{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+}
+.reason-list li{
+  text-align:center;padding:0 22px;position:relative;
+}
+.reason-list li + li::before{
+  content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line);
+}
+.reason-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:92px;height:92px;border-radius:50%;
+  background:var(--pink-pale);margin-bottom:16px;
+}
+.reason-list h3{font-size:1rem;color:var(--coral-d);font-weight:700;margin-bottom:10px;line-height:1.4;font-family:"Zen Maru Gothic",sans-serif;}
+.reason-list p{font-size:.8rem;color:var(--text-soft);}
+
+/* ====== 診療案内 ====== */
+.service{padding:72px 24px;background:var(--grey-bg);}
+.service-grid{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+}
+.service-card{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-sm);border:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.sc-img{aspect-ratio:4/3;overflow:hidden;}
+.sc-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.service-card:hover .sc-img img{transform:scale(1.05);}
+.scph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;}
+.scph small{font-size:.66rem;color:var(--text-soft);letter-spacing:.1em;}
+.scph svg{transition:transform .4s ease;}
+.service-card:hover .scph svg{transform:scale(1.08);}
+.scph1{background:linear-gradient(135deg,#fdeef1,#fbdce2);}
+.scph2{background:linear-gradient(135deg,#fdf0ec,#fbe0d6);}
+.scph3{background:linear-gradient(135deg,#fbeef2,#f3dde9);}
+.scph4{background:linear-gradient(135deg,#fdecef,#f9d6dd);}
+.scph5{background:linear-gradient(135deg,#fdf1ee,#fbe2d8);}
+.scph6{background:linear-gradient(135deg,#fceef1,#f6dbe4);}
+.service-card h3{font-size:1.15rem;color:#5a5557;font-weight:700;text-align:center;margin:18px 16px 8px;font-family:"Zen Maru Gothic",sans-serif;}
+.service-card p{font-size:.84rem;color:var(--text-soft);text-align:center;padding:0 18px;flex-grow:1;}
+.sc-btn{
+  display:block;margin:16px 18px 20px;padding:10px;text-align:center;
+  background:linear-gradient(135deg,#f29aa5,#e9707f);color:#fff;font-weight:700;font-size:.86rem;
+  border-radius:999px;box-shadow:0 4px 12px rgba(225,111,126,.3);
+  transition:filter .2s,transform .2s;
+}
+.sc-btn:hover{filter:brightness(1.05);transform:translateY(-2px);}
+
+/* ====== 診療時間・アクセス ====== */
+.info{padding:72px 24px;background:var(--white);}
+.info-inner{
+  max-width:1080px;margin:0 auto;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;
+}
+.hours-table{width:100%;border-collapse:collapse;font-size:.86rem;text-align:center;}
+.hours-table th,.hours-table td{border:1px solid var(--line);padding:11px 4px;}
+.hours-table thead th{background:var(--pink-pale);color:var(--coral-d);font-weight:700;}
+.hours-table tbody th{background:#fcf6f7;color:#5a5557;font-weight:500;white-space:nowrap;}
+.hours-table tbody td{color:var(--coral);font-weight:700;}
+.hours-note{margin-top:14px;font-size:.86rem;font-weight:500;color:var(--coral-d);}
+.hours-note--sub{font-size:.74rem;color:var(--text-soft);font-weight:400;margin-top:4px;}
+
+.access-list{margin-bottom:18px;}
+.access-list dd{font-size:.92rem;color:#5d5859;margin-bottom:4px;}
+.access-zip{font-size:.82rem;color:var(--text-soft);}
+.access-addr{font-size:1.05rem;font-weight:700;color:#5a5557;}
+.access-map{
+  position:relative;width:100%;aspect-ratio:16/10;
+  background:repeating-linear-gradient(45deg,#f3eef0,#f3eef0 12px,#efe8ea 12px,#efe8ea 24px);
+  border-radius:var(--radius);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--text-soft);font-size:.82rem;
+}
+.map-pin{background:#fff;padding:6px 14px;border-radius:999px;box-shadow:var(--shadow-sm);color:var(--coral-d);font-weight:700;font-size:.78rem;}
+
+/* ====== 最終CTA ====== */
+.final-cta{background:linear-gradient(160deg,#fdeef1,#fbdfe4);padding:0;overflow:hidden;}
+.fc-inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:0;}
+.fc-body{padding:56px 40px 56px 24px;}
+.fc-title{
+  text-align:center;font-family:"Zen Maru Gothic",sans-serif;
+  font-size:clamp(1.3rem,3.4vw,1.8rem);color:#5a5557;font-weight:700;
+  margin-bottom:30px;letter-spacing:.04em;
+}
+.fc-title::before,.fc-title::after{content:"❀";color:var(--coral-l);font-size:.8em;margin:0 10px;}
+.fc-buttons{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;}
+.fc-tel{
+  background:#fff;border-radius:var(--radius);padding:16px 26px;text-align:center;
+  box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:2px;min-width:260px;border:1px solid var(--line);
+}
+.fc-tel small{font-size:.66rem;color:var(--text-soft);}
+.fc-tel-num{font-size:1.9rem;font-weight:900;color:var(--coral-d);letter-spacing:.02em;}
+.fc-reserve{padding:18px 30px;min-width:260px;}
+.fc-reserve-text{display:flex;flex-direction:column;line-height:1.25;text-align:left;}
+.fc-reserve-text small{font-size:.64rem;font-weight:400;}
+.fc-reserve-text strong{font-size:1.25rem;}
+.fc-photo{align-self:stretch;}
+.fc-photo img{width:100%;height:100%;min-height:280px;object-fit:cover;}
+.fc-ph{
+  width:100%;height:100%;min-height:300px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(160deg,#ffffff,#fbe2e7);
+}
+.fc-ph small{font-size:.76rem;color:var(--text-soft);letter-spacing:.1em;}
+
+/* ====== フッター ====== */
+.site-footer{background:#fbeef1;padding:46px 24px 24px;}
+.footer-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  padding-bottom:26px;border-bottom:1px solid var(--line);
+}
+.footer-logo{display:flex;align-items:center;gap:10px;}
+.footer-logo-text{display:flex;flex-direction:column;line-height:1.2;}
+.footer-nav{display:flex;gap:22px;flex-wrap:wrap;}
+.footer-nav a{font-size:.82rem;color:#6a6567;transition:color .2s;}
+.footer-nav a:hover{color:var(--coral);}
+.copyright{text-align:center;font-size:.7rem;color:var(--text-soft);margin-top:20px;letter-spacing:.1em;}
+
+/* ====== スマホ固定CTA ====== */
+.sp-fixed-cta{display:none;}
+
+/* ============================================================
+   レスポンシブ（タブレット）
+   ============================================================ */
+@media(max-width:1024px){
+  .global-nav{display:none;}
+  .header-inner{flex-wrap:wrap;justify-content:space-between;}
+  .reason-list{grid-template-columns:repeat(3,1fr);gap:34px 0;}
+  .reason-list li:nth-child(3n+1)::before{display:none;}
+  .reason-list li:nth-child(4)::before,.reason-list li:nth-child(5)::before{display:none;}
+  .fc-inner{grid-template-columns:1fr;}
+  .fc-photo{order:-1;}
+  .fc-photo img{min-height:220px;}
+}
+
+/* ============================================================
+   レスポンシブ（スマホ）
+   ============================================================ */
+@media(max-width:768px){
+  body{font-size:15px;}
+
+  /* ヘッダー：電話のみ残す */
+  .header-inner{padding:8px 14px;gap:8px;}
+  .logo-jp{font-size:1rem;}
+  .logo-en{font-size:.5rem;}
+  .header-tel{display:none;}
+  .header-reserve{padding:8px 14px;}
+
+  /* ヒーロー：縦並び＋画像を下に */
+  .hero-bg{
+    background:
+      linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.72) 42%,rgba(253,238,241,.72) 72%,rgba(250,223,229,.82) 100%),
+      url("hero.jpg") center 22% / cover no-repeat,
+      #fdeef1;
+  }
+  .hero-bg::before{width:260px;height:260px;right:-80px;top:-80px;}
+  .hero-bg::after{display:none;}
+  .hero-inner{flex-direction:column;padding:34px 16px 40px;min-height:auto;}
+  .hero-copy{max-width:100%;padding-top:0;}
+  .hero-features{justify-content:center;gap:10px;}
+  .hero-features li{width:30%;min-width:96px;height:auto;aspect-ratio:1;border-radius:50%;}
+  .hero-features li svg{width:34px;height:34px;}
+  .hero-features strong{font-size:.7rem;}
+  .hero-features small{font-size:.56rem;}
+  .hero-card{width:100%;margin-top:6px;}
+
+  /* お悩み */
+  .worry{padding:48px 16px;}
+  .worry-list{gap:18px 14px;}
+  .worry-list li{width:44%;max-width:160px;}
+  .worry-img{width:118px;height:118px;}
+  .worry-list p{font-size:.84rem;}
+
+  /* 理由：2列 */
+  .reason{padding:52px 16px;}
+  .reason-list{grid-template-columns:repeat(2,1fr);gap:30px 14px;}
+  .reason-list li{padding:0 6px;}
+  .reason-list li::before{display:none!important;}
+  .reason-icon{width:78px;height:78px;}
+  .reason-list h3{font-size:.92rem;}
+
+  /* 診療案内：1列 */
+  .service{padding:52px 16px;}
+  .service-grid{grid-template-columns:1fr;gap:18px;}
+  .service-card{flex-direction:row;align-items:center;text-align:left;}
+  .sc-img{width:120px;flex-shrink:0;aspect-ratio:1;}
+  .service-card h3{margin:14px 0 4px 14px;text-align:left;font-size:1.02rem;}
+  .service-card p{text-align:left;padding:0 14px;font-size:.78rem;}
+  .sc-btn{margin:8px 14px 14px;align-self:flex-start;padding:8px 22px;}
+
+  /* 診療時間・アクセス：縦 */
+  .info{padding:52px 16px;}
+  .info-inner{grid-template-columns:1fr;gap:40px;}
+  .hours-table{font-size:.78rem;}
+  .hours-table th,.hours-table td{padding:9px 2px;}
+
+  /* 最終CTA */
+  .fc-body{padding:42px 16px;}
+  .fc-buttons{flex-direction:column;align-items:stretch;}
+  .fc-tel,.fc-reserve{min-width:0;width:100%;}
+  .fc-reserve{justify-content:center;}
+
+  /* フッター */
+  .footer-inner{flex-direction:column;text-align:center;}
+  .footer-nav{justify-content:center;gap:14px;}
+
+  /* スマホ固定CTA表示 */
+  .sp-fixed-cta{
+    display:flex;position:fixed;left:0;right:0;bottom:0;z-index:200;
+    box-shadow:0 -4px 16px rgba(0,0,0,.1);
+  }
+  .sp-fixed-cta a{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:14px 6px;font-weight:700;font-size:1rem;color:#fff;
+  }
+  .spf-tel{background:#7cb9a8;}
+  .spf-reserve{background:linear-gradient(135deg,#f29aa5,#e9707f);}
+  .sp-fixed-cta a span{font-size:1.1em;}
+
+  /* 固定CTA分の余白 */
+  body{padding-bottom:56px;}
+  .site-footer{margin-bottom:0;}
+}
+
+@media(max-width:380px){
+  .hero-title{font-size:2.3rem;}
+  .worry-list li{width:46%;}
+  .hero-features li{min-width:84px;}
+}
+
+/* ============================================================
+   装飾の強化（花びら・小見出し・セクションの曲線・番号バッジ）
+   ============================================================ */
+
+/* --- 桜の花びら（ヒーロー） --- */
+.hero .hero-inner{position:relative;z-index:2;}
+.hero-petals{position:absolute;inset:0;z-index:1;pointer-events:none;}
+.hero-petals .petal{position:absolute;display:block;}
+.hero-petals .petal svg{width:100%;height:100%;display:block;}
+.hero-petals .p1{width:42px;height:42px;top:11%;left:5%;color:#f6bcc6;opacity:.6;transform:rotate(12deg);}
+.hero-petals .p2{width:22px;height:22px;top:25%;left:44%;color:#f3a6b3;opacity:.45;transform:rotate(-18deg);}
+.hero-petals .p3{width:32px;height:32px;top:72%;left:11%;color:#f6c3cb;opacity:.55;transform:rotate(28deg);}
+.hero-petals .p4{width:18px;height:18px;top:82%;left:38%;color:#f3a6b3;opacity:.4;transform:rotate(8deg);}
+.hero-petals .p5{width:26px;height:26px;top:8%;left:52%;color:#f7c9d1;opacity:.5;transform:rotate(-10deg);}
+.hero-petals .p6{width:36px;height:36px;top:50%;left:2%;color:#f7c9d1;opacity:.5;transform:rotate(20deg);}
+
+/* --- セクション英語小見出し --- */
+.eyebrow{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  color:var(--coral);font-size:.72rem;font-weight:700;letter-spacing:.34em;
+  margin-bottom:8px;text-transform:uppercase;
+}
+.eyebrow::before,.eyebrow::after{content:"❀";color:var(--coral-l);letter-spacing:0;font-size:.9em;}
+
+/* --- セクションを重なる曲線カードに --- */
+.worry,.reason,.service,.info{position:relative;}
+.worry{margin-top:-46px;border-radius:46px 46px 0 0;padding-top:80px;z-index:2;}
+.reason{margin-top:-46px;border-radius:46px 46px 0 0;padding-top:84px;z-index:3;}
+.service{margin-top:-46px;border-radius:46px 46px 0 0;padding-top:84px;z-index:4;}
+.info{margin-top:-46px;border-radius:46px 46px 0 0;padding-top:84px;z-index:5;}
+.final-cta{position:relative;margin-top:-46px;border-radius:46px 46px 0 0;z-index:6;overflow:hidden;}
+
+/* --- reason 背景のドット模様 --- */
+.reason::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(rgba(246,188,198,.18) 2px,transparent 2.4px);
+  background-size:28px 28px;border-radius:46px 46px 0 0;
+}
+.reason > *{position:relative;z-index:1;}
+
+/* --- reason 番号バッジ --- */
+.reason-icon{position:relative;}
+.reason-num{
+  position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#f29aa5,#e9707f);color:#fff;
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:700;font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 10px rgba(225,111,126,.4);border:2px solid #fff;
+}
+
+/* --- お悩みアイコンに内側の点線リング --- */
+.worry-img{position:relative;}
+.worry-img::after{
+  content:"";position:absolute;inset:9px;border:2px dashed rgba(226,120,138,.35);border-radius:50%;
+}
+
+/* --- スマホ用の調整 --- */
+@media(max-width:768px){
+  .worry,.reason,.service,.info,.final-cta{margin-top:-30px;border-radius:30px 30px 0 0;}
+  .worry{padding-top:58px;}
+  .reason,.service,.info{padding-top:62px;}
+  .reason::after,.final-cta{border-radius:30px 30px 0 0;}
+  .hero-petals .p2,.hero-petals .p4{display:none;}
+  .hero-petals .petal{opacity:.45;}
+  .reason-num{width:26px;height:26px;font-size:.82rem;top:-4px;right:-4px;}
+  .eyebrow{font-size:.66rem;letter-spacing:.28em;}
+}
